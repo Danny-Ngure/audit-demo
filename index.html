@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accessibility &amp; performance audit — worked demonstration</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0 10px}
+  .tile{border:1px solid var(--rule);border-radius:5px;padding:18px;text-decoration:none;
+    color:inherit;display:block;transition:border-color .15s,box-shadow .15s}
+  .tile:hover,.tile:focus-visible{border-color:var(--accent);box-shadow:0 2px 10px rgba(22,80,122,.12)}
+  .tile:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .tile .n{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--faint);font-weight:700}
+  .tile h3{margin:6px 0 6px;font-size:17px;color:var(--accent)}
+  .tile p{font-size:13.5px;color:var(--soft);margin:0}
+</style>
+</head>
+<body>
+<main class="sheet">
+
+<h1>What a site audit from me looks like</h1>
+<p class="lede">A worked demonstration &mdash; built, broken, measured and fixed.</p>
+<p class="meta">28 December 2026 &middot; WCAG 2.1 Level AA &middot; Core Web Vitals method</p>
+
+<p>I audit small-business websites for accessibility and loading performance, then
+fix what I find. Rather than describe that, here is the whole thing end to end on
+a page I built for the purpose.</p>
+
+<div class="note warn">
+  <strong>No real business is named here, and none was audited without asking.</strong>
+  &ldquo;Example Dental Practice&rdquo; is fictional. I built it and seeded it with
+  faults that are genuinely common on real small-business sites &mdash; unlabelled
+  form fields, low-contrast calls to action, a button that is not really a button.
+  That way the method is visible without publishing criticism of someone's
+  livelihood. Every figure in the report was measured on these pages.
+</div>
+
+<h2>The three pages</h2>
+<div class="tiles">
+  <a class="tile" href="before.html">
+    <div class="n">Step one</div>
+    <h3>The page as found &rarr;</h3>
+    <p>Looks finished. Nine WCAG AA failures, and nothing renders for the first
+       half second. Try reaching &ldquo;Get directions&rdquo; with Tab alone.</p>
+  </a>
+  <a class="tile" href="audit.html">
+    <div class="n">Step two</div>
+    <h3>The audit report &rarr;</h3>
+    <p>All twelve findings, each with what was measured, the WCAG criterion, who it
+       affects, the fix, and how long the fix takes.</p>
+  </a>
+  <a class="tile" href="after.html">
+    <div class="n">Step three</div>
+    <h3>The page remediated &rarr;</h3>
+    <p>Same design, same content. Zero failures across all eleven checks, and
+       first paint 71% sooner.</p>
+  </a>
+</div>
+
+<h2>What changed, measured</h2>
+<table>
+  <thead><tr><th>Measure</th><th>Before</th><th>After</th></tr></thead>
+  <tbody>
+    <tr><td>First Contentful Paint</td><td class="num">556 ms</td><td class="num win">160 ms</td></tr>
+    <tr><td>DOMContentLoaded</td><td class="num">433 ms</td><td class="num win">84 ms</td></tr>
+    <tr><td>Contrast failures (AA)</td><td class="num">8 of 22</td><td class="num win">0 of 22</td></tr>
+    <tr><td>Images missing <code>alt</code></td><td class="num">3 of 3</td><td class="num win">0 of 3</td></tr>
+    <tr><td>Unlabelled form controls</td><td class="num">4 of 4</td><td class="num win">0 of 4</td></tr>
+    <tr><td>Keyboard-unreachable controls</td><td class="num">1</td><td class="num win">0</td></tr>
+    <tr><td>Heading-level skips</td><td class="num">1</td><td class="num win">0</td></tr>
+  </tbody>
+</table>
+<p>Roughly four hours of work, start to finish.</p>
+
+<h2>How I measure, and what I will not claim</h2>
+<p>Contrast ratios are computed from the rendered colours using the WCAG 2.x
+relative-luminance formula, not eyeballed. Structural failures are counted from
+the live DOM. Timings come from the Navigation Timing and Paint Timing APIs.</p>
+<p><strong>The timings above are lab measurements, not Core Web Vitals.</strong>
+Core Web Vitals are assessed at the 75th percentile of real field data over 28
+days; a local run cannot stand in for that, and anyone who tells you their lab
+number is your CWV score is overselling. Largest Contentful Paint and Cumulative
+Layout Shift could not be captured in this environment at all, so I have reported
+no figures for them &mdash; the two layout-shift findings are raised from code
+inspection and labelled as such in the report.</p>
+<p>Nor does any automated pass replace manual testing with a real screen reader.
+It catches what it catches. I say which is which.</p>
+
+<footer>
+  Built as a portfolio demonstration. The fictional practice, the faults and the
+  fixes are all mine; no client work is reproduced here.
+</footer>
+
+</main>
+</body>
+</html>

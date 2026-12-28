@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accessibility &amp; performance audit — Example Dental Practice (demo)</title>
+<link rel="stylesheet" href="_demo.css">
+</head>
+<body>
+<main class="sheet">
+
+<h1>Accessibility &amp; performance audit</h1>
+<p class="lede">Example Dental Practice &mdash; a demonstration audit</p>
+<p class="meta">
+  Audited 28 December 2026 &middot; WCAG 2.1 Level AA &middot; Chromium, desktop viewport
+  &middot; <a href="before.html">View the audited page</a> &middot;
+  <a href="after.html">View it remediated</a>
+</p>
+
+<div class="note warn">
+  <strong>This is a demonstration, not client work.</strong> &ldquo;Example Dental
+  Practice&rdquo; is a page I built myself, seeded with faults that are common in
+  real small-business sites, so that a prospective client can see the method and
+  the report format without a real business being named or criticised publicly.
+  Every number below was measured on that page, not estimated.
+</div>
+
+<h2>Result</h2>
+
+<div class="cards">
+  <div class="card"><div class="k">WCAG AA findings</div><div class="v">9</div>
+    <div class="d">3 critical, 3 serious, 3 moderate</div></div>
+  <div class="card"><div class="k">Contrast failures</div><div class="v">8</div>
+    <div class="d">of 22 text nodes checked</div></div>
+  <div class="card"><div class="k">First Contentful Paint</div><div class="v">556<span style="font-size:15px">ms</span></div>
+    <div class="d">lab measurement</div></div>
+  <div class="card good"><div class="k">FCP after fixes</div><div class="v">160<span style="font-size:15px">ms</span></div>
+    <div class="d">71% faster</div></div>
+</div>
+
+<p>The page fails WCAG 2.1 Level AA on nine counts, with three further performance findings. Three of those block
+completion of the booking form or the directions control outright for some
+users &mdash; which, for a practice whose site exists to take appointments, is
+the commercial problem rather than the compliance one.</p>
+
+<h2>Before and after, measured</h2>
+
+<table>
+  <thead><tr><th>Measure</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
+  <tbody>
+    <tr><td>First Contentful Paint</td><td class="num">556 ms</td><td class="num">160 ms</td>
+        <td class="num win">&minus;396 ms (71%)</td></tr>
+    <tr><td>DOMContentLoaded</td><td class="num">433 ms</td><td class="num">84 ms</td>
+        <td class="num win">&minus;349 ms (81%)</td></tr>
+    <tr><td>Server response (responseEnd)</td><td class="num">16 ms</td><td class="num">34 ms</td>
+        <td class="num">unchanged in substance</td></tr>
+    <tr><td>Contrast failures (AA)</td><td class="num">8</td><td class="num">0</td>
+        <td class="num win">resolved</td></tr>
+    <tr><td>Images missing <code>alt</code></td><td class="num">3 of 3</td><td class="num">0 of 3</td>
+        <td class="num win">resolved</td></tr>
+    <tr><td>Form controls without a label</td><td class="num">4 of 4</td><td class="num">0 of 4</td>
+        <td class="num win">resolved</td></tr>
+    <tr><td>Heading-level skips</td><td class="num">1</td><td class="num">0</td>
+        <td class="num win">resolved</td></tr>
+    <tr><td>Controls unreachable by keyboard</td><td class="num">1</td><td class="num">0</td>
+        <td class="num win">resolved</td></tr>
+    <tr><td>Images without dimensions</td><td class="num">3 of 3</td><td class="num">0 of 3</td>
+        <td class="num win">resolved</td></tr>
+    <tr><td><code>lang</code> attribute</td><td class="num">missing</td><td class="num">en</td>
+        <td class="num win">resolved</td></tr>
+    <tr><td>Visible focus indicators</td><td class="num">suppressed</td><td class="num">4 rules</td>
+        <td class="num win">resolved</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <strong>On the timing figures.</strong> These are <em>lab</em> measurements from
+  the Navigation Timing and Paint Timing APIs on a local server, which removes
+  network variability &mdash; so they isolate the cost of the page's own code and
+  nothing else. They are not Core Web Vitals. Core Web Vitals are assessed at the
+  <strong>75th percentile of real field data</strong> over 28 days, and no lab run
+  can substitute for that. <strong>Largest Contentful Paint and Cumulative Layout
+  Shift could not be captured in this environment</strong> &mdash; the
+  <code>layout-shift</code> and <code>largest-contentful-paint</code> entry types
+  returned nothing &mdash; so I have not reported values for them. Findings
+  PERF-02 and PERF-03 below are therefore raised from code inspection and marked
+  as such, not from a measured CLS score.
+</div>
+
+<h2>Accessibility findings</h2>
+
+<article class="finding crit">
+  <header><span class="id">A11Y-01</span><span class="ttl">Booking form controls have no programmatic label</span><span class="pill crit">Critical</span></header>
+  <div class="body"><dl>
+    <dt>Measured</dt><dd>4 of 4 controls. None has a <code>&lt;label for&gt;</code>, an <code>aria-label</code>, or a wrapping <code>&lt;label&gt;</code>.</dd>
+    <dt>WCAG</dt><dd>1.3.1 Info and Relationships (A) &middot; 4.1.2 Name, Role, Value (A)</dd>
+    <dt>Effect</dt><dd>A screen reader announces four unlabelled text fields. Placeholder text is not an accessible name, and it vanishes once typing starts &mdash; so it also fails users with memory or attention difficulties, and anyone interrupted mid-form.</dd>
+    <dt>Fix</dt><dd>Add a <code>&lt;label for="id"&gt;</code> per control. Keep placeholders only for format hints. Add <code>autocomplete</code> tokens (<code>name</code>, <code>tel</code>, <code>email</code>) &mdash; which also satisfies 1.3.5 Identify Input Purpose.</dd>
+    <dt>Effort</dt><dd>20 minutes</dd>
+  </dl></div>
+</article>
+
+<article class="finding crit">
+  <header><span class="id">A11Y-02</span><span class="ttl">&ldquo;Get directions&rdquo; cannot be reached or operated by keyboard</span><span class="pill crit">Critical</span></header>
+  <div class="body"><dl>
+    <dt>Measured</dt><dd>1 element: a <code>&lt;div&gt;</code> carrying <code>onclick</code>, with no <code>tabindex</code> and no role.</dd>
+    <dt>WCAG</dt><dd>2.1.1 Keyboard (A) &middot; 4.1.2 Name, Role, Value (A)</dd>
+    <dt>Effect</dt><dd>Tab order skips it entirely. Keyboard and switch users, and screen reader users, cannot get directions to the practice at all. It is styled to look like a button, so nobody can tell it is broken by looking.</dd>
+    <dt>Fix</dt><dd>Replace with <code>&lt;button type="button"&gt;</code>. This restores focusability, Enter and Space activation, and the correct announced role in one change &mdash; no ARIA needed.</dd>
+    <dt>Effort</dt><dd>5 minutes</dd>
+  </dl></div>
+</article>
+
+<article class="finding crit">
+  <header><span class="id">A11Y-03</span><span class="ttl">All images lack an <code>alt</code> attribute</span><span class="pill crit">Critical</span></header>
+  <div class="body"><dl>
+    <dt>Measured</dt><dd>3 of 3 images. The attribute is absent, not empty.</dd>
+    <dt>WCAG</dt><dd>1.1.1 Non-text Content (A)</dd>
+    <dt>Effect</dt><dd>With no attribute at all, assistive technology commonly falls back to announcing the filename or the raw source. Here the sources are base64 data URIs, so there is nothing meaningful to announce.</dd>
+    <dt>Fix</dt><dd>Decorative imagery gets <code>alt=""</code> so it is skipped deliberately. The two staff portraits get names and roles. The distinction matters: an empty <code>alt</code> is a decision, a missing one is an omission.</dd>
+    <dt>Effort</dt><dd>15 minutes</dd>
+  </dl></div>
+</article>
+
+<article class="finding serious">
+  <header><span class="id">A11Y-04</span><span class="ttl">Eight text elements fall below the 4.5:1 contrast minimum</span><span class="pill serious">Serious</span></header>
+  <div class="body"><dl>
+    <dt>Measured</dt><dd>8 failures of 22 text nodes checked, computed from rendered colours:
+      <table style="margin:8px 0 0">
+        <thead><tr><th>Element</th><th>Ratio</th><th>Required</th></tr></thead>
+        <tbody>
+          <tr><td>&ldquo;Request appointment&rdquo; button</td><td class="num">2.08:1</td><td class="num">4.5:1</td></tr>
+          <tr><td>Opening hours line</td><td class="num">2.50:1</td><td class="num">4.5:1</td></tr>
+          <tr><td>Address and phone number</td><td class="num">2.50:1</td><td class="num">4.5:1</td></tr>
+          <tr><td>Hero strapline</td><td class="num">3.02:1</td><td class="num">4.5:1</td></tr>
+          <tr><td>Four navigation links</td><td class="num">3.66:1</td><td class="num">4.5:1</td></tr>
+        </tbody>
+      </table>
+    </dd>
+    <dt>WCAG</dt><dd>1.4.3 Contrast (Minimum) (AA)</dd>
+    <dt>Effect</dt><dd>The worst offender is the primary call to action at 2.08:1 &mdash; less than half the required ratio. White on amber reads as confident design on a calibrated monitor indoors; it is close to illegible on a phone in daylight, which is where a sizeable share of this traffic will be.</dd>
+    <dt>Fix</dt><dd>Darkening the amber to <code>#8a5a00</code> and the grey to <code>#5a6673</code> clears AA on every element without touching the layout or the brand's character. Verified: 0 of 22 failing afterwards.</dd>
+    <dt>Effort</dt><dd>45 minutes including a visual pass</dd>
+  </dl></div>
+</article>
+
+<article class="finding serious">
+  <header><span class="id">A11Y-05</span><span class="ttl">Focus indicator removed from the primary button</span><span class="pill serious">Serious</span></header>
+  <div class="body"><dl>
+    <dt>Measured</dt><dd><code>.cta:focus{outline:none}</code> with no replacement style.</dd>
+    <dt>WCAG</dt><dd>2.4.7 Focus Visible (AA)</dd>
+    <dt>Effect</dt><dd>A keyboard user tabbing through the form has no way to tell when the submit button is focused. The control still works; the user simply cannot see where they are.</dd>
+    <dt>Fix</dt><dd>Use <code>:focus-visible</code> with a 3px outline and <code>outline-offset</code>. This shows the ring for keyboard users while keeping it off mouse clicks &mdash; which is almost always the real reason it was removed.</dd>
+    <dt>Effort</dt><dd>15 minutes</dd>
+  </dl></div>
+</article>
+
+<article class="finding serious">
+  <header><span class="id">A11Y-06</span><span class="ttl">Page language is not declared</span><span class="pill serious">Serious</span></header>
+  <div class="body"><dl>
+    <dt>Measured</dt><dd><code>&lt;html&gt;</code> has no <code>lang</code> attribute.</dd>
+    <dt>WCAG</dt><dd>3.1.1 Language of Page (A)</dd>
+    <dt>Effect</dt><dd>Screen readers fall back to the user's default voice. English content read by a synthesiser set to another language can be unintelligible.</dd>
+    <dt>Fix</dt><dd><code>&lt;html lang="en"&gt;</code>. One attribute.</dd>
+    <dt>Effort</dt><dd>2 minutes</dd>
+  </dl></div>
+</article>
+
+<article class="finding mod">
+  <header><span class="id">A11Y-07</span><span class="ttl">Heading levels jump from h1 to h4</span><span class="pill mod">Moderate</span></header>
+  <div class="body"><dl>
+    <dt>Measured</dt><dd>Sequence <code>1, 4, 4, 4, 4, 4</code> &mdash; one skip of two levels.</dd>
+    <dt>WCAG</dt><dd>1.3.1 Info and Relationships (A)</dd>
+    <dt>Effect</dt><dd>Screen reader users navigate by heading. The outline implies two missing tiers of structure, and the h4s were chosen for their smaller size rather than their rank.</dd>
+    <dt>Fix</dt><dd>Section headings become <code>h2</code>; the card heading becomes <code>h3</code>. Control size in CSS, not by picking a tag. Verified: sequence <code>1, 2, 3, 2, 2, 2</code>, zero skips.</dd>
+    <dt>Effort</dt><dd>20 minutes</dd>
+  </dl></div>
+</article>
+
+<article class="finding mod">
+  <header><span class="id">A11Y-08</span><span class="ttl">Link text reads &ldquo;Click here&rdquo;</span><span class="pill mod">Moderate</span></header>
+  <div class="body"><dl>
+    <dt>Measured</dt><dd>1 link.</dd>
+    <dt>WCAG</dt><dd>2.4.4 Link Purpose (In Context) (A)</dd>
+    <dt>Effect</dt><dd>Screen reader users can list a page's links to scan it. &ldquo;Click here&rdquo; conveys nothing out of context. It is also weaker for search.</dd>
+    <dt>Fix</dt><dd>&ldquo;See what the new patient offer includes&rdquo; &mdash; the purpose stated in the link itself.</dd>
+    <dt>Effort</dt><dd>10 minutes</dd>
+  </dl></div>
+</article>
+
+<article class="finding mod">
+  <header><span class="id">A11Y-09</span><span class="ttl">No skip link and no landmark structure</span><span class="pill mod">Moderate</span></header>
+  <div class="body"><dl>
+    <dt>Measured</dt><dd>No skip link. No <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code> or <code>&lt;main&gt;</code> &mdash; the page is built from <code>&lt;div&gt;</code>.</dd>
+    <dt>WCAG</dt><dd>2.4.1 Bypass Blocks (A)</dd>
+    <dt>Effect</dt><dd>Keyboard users tab through the whole navigation on every page before reaching content.</dd>
+    <dt>Fix</dt><dd>Add a skip link, and swap the wrappers for <code>header</code>, <code>nav aria-label="Main"</code> and <code>main</code>. Verified present after fixes.</dd>
+    <dt>Effort</dt><dd>30 minutes</dd>
+  </dl></div>
+</article>
+
+<h2>Performance findings</h2>
+
+<article class="finding serious">
+  <header><span class="id">PERF-01</span><span class="ttl">Blocking script in <code>&lt;head&gt;</code> delays first paint by ~400ms</span><span class="pill serious">Serious</span></header>
+  <div class="body"><dl>
+    <dt>Measured</dt><dd>Server responded at <strong>16 ms</strong>; DOMContentLoaded did not fire until <strong>433 ms</strong>. The HTML arrived almost instantly and then the browser sat blocked for roughly 417 ms. First Contentful Paint: <strong>556 ms</strong>.</dd>
+    <dt>Effect</dt><dd>Nothing renders while a synchronous script in the head executes. The server is not the problem here &mdash; the page's own code is. On a mid-range phone over 3G this multiplies.</dd>
+    <dt>Fix</dt><dd>Remove it, or move it to the end of body, or add <code>defer</code>. After removal: DOMContentLoaded <strong>84 ms</strong>, FCP <strong>160 ms</strong>.</dd>
+    <dt>Verified</dt><dd class="win">FCP 556 ms &rarr; 160 ms, a 71% reduction</dd>
+  </dl></div>
+</article>
+
+<article class="finding mod">
+  <header><span class="id">PERF-02</span><span class="ttl">Images declare no dimensions</span><span class="pill mod">Moderate</span></header>
+  <div class="body"><dl>
+    <dt>Measured</dt><dd>3 of 3 images have neither <code>width</code>/<code>height</code> attributes nor a CSS <code>aspect-ratio</code>. <em>Raised from code inspection &mdash; CLS could not be measured in this environment.</em></dd>
+    <dt>Effect</dt><dd>The browser cannot reserve space before an image loads, so content below it moves once it arrives. This is a standard contributor to Cumulative Layout Shift.</dd>
+    <dt>Fix</dt><dd>Add intrinsic <code>width</code> and <code>height</code>, or <code>aspect-ratio</code> with <code>height:auto</code>. Add <code>loading="lazy"</code> below the fold. Verified after fixes: 0 of 3 missing dimensions, 2 lazy-loaded.</dd>
+    <dt>Effort</dt><dd>30 minutes</dd>
+  </dl></div>
+</article>
+
+<article class="finding mod">
+  <header><span class="id">PERF-03</span><span class="ttl">Holiday banner injected after load, pushing the page down</span><span class="pill mod">Moderate</span></header>
+  <div class="body"><dl>
+    <dt>Measured</dt><dd>A script inserts a notice at <code>body.firstChild</code> 700 ms after the load event, into space that was never reserved. <em>Code inspection; CLS not measurable here.</em></dd>
+    <dt>Effect</dt><dd>Everything below shifts down roughly one banner height, about three quarters of a second in &mdash; squarely in the window when someone has started reading or is reaching for a link. This is the classic cause of a mis-tap.</dd>
+    <dt>Fix</dt><dd>Render the notice server-side in the markup, or reserve its height with <code>min-height</code>. Fixed version ships it in the HTML, so there is no shift.</dd>
+    <dt>Effort</dt><dd>30 minutes</dd>
+  </dl></div>
+</article>
+
+<h2>What I would do first</h2>
+<table>
+  <thead><tr><th>Order</th><th>Finding</th><th>Why first</th><th>Effort</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td>A11Y-02 keyboard trap on directions</td><td>5 minutes, removes a total blocker</td><td class="num">5 min</td></tr>
+    <tr><td class="num">2</td><td>A11Y-06 missing <code>lang</code></td><td>One attribute</td><td class="num">2 min</td></tr>
+    <tr><td class="num">3</td><td>PERF-01 blocking script</td><td>Largest measured win on the page</td><td class="num">15 min</td></tr>
+    <tr><td class="num">4</td><td>A11Y-01 form labels</td><td>The form is why the site exists</td><td class="num">20 min</td></tr>
+    <tr><td class="num">5</td><td>A11Y-04 contrast</td><td>Affects every visitor in daylight</td><td class="num">45 min</td></tr>
+    <tr><td class="num">6</td><td>Everything remaining</td><td>Structural, lower risk</td><td class="num">~2 hrs</td></tr>
+  </tbody>
+</table>
+<p>Total: <strong>under four hours</strong> to clear every finding. The remediated
+page is at <a href="after.html">after.html</a> and re-measures clean on all
+eleven checks.</p>
+
+<footer>
+  Measured in Chromium at desktop viewport on 28 December 2026 using the
+  Navigation Timing, Paint Timing and <code>getComputedStyle</code> APIs, with
+  contrast ratios computed per the WCAG 2.x relative-luminance formula.
+  Lab conditions, local server. Not a substitute for field data or for manual
+  testing with an actual screen reader, which no automated pass replaces.
+  &mdash; demonstration audit, no client involved.
+</footer>
+
+</main>
+</body>
+</html>

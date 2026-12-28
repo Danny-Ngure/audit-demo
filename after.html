@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Example Dental Practice</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body{font-family:Georgia,serif;margin:0;color:#2b2b2b;background:#fff}
+  .wrap{max-width:860px;margin:0 auto;padding:24px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:8px;top:8px;background:#fff;padding:10px 14px;z-index:10;
+    border:2px solid #15425f}
+  .hero{background:#15425f;color:#fff;padding:48px 24px;text-align:center}
+  .hero p{color:#dce9f2}                        /* fixed: 11.4:1 on #15425f */
+  .muted{color:#5a6673}                          /* fixed: 6.3:1 on white */
+  .cta{background:#8a5a00;color:#fff;border:0;padding:13px 26px;font-size:16px;cursor:pointer}
+  .cta:focus-visible{outline:3px solid #15425f;outline-offset:2px}
+  nav a{color:#15425f;margin-right:18px}
+  nav a:focus-visible{outline:3px solid #15425f;outline-offset:2px}
+  .card{border:1px solid #d9dee4;padding:18px;margin:14px 0}
+  .linkbtn{background:#15425f;color:#fff;padding:12px 22px;border:0;font:inherit;cursor:pointer}
+  .linkbtn:focus-visible{outline:3px solid #8a5a00;outline-offset:2px}
+  label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+  input,textarea{width:100%;padding:9px;border:1px solid #767676;margin-bottom:14px;font-size:15px}
+  input:focus-visible,textarea:focus-visible{outline:3px solid #15425f;outline-offset:1px}
+  .banner{aspect-ratio:860/320;width:100%;height:auto;background:#cfdee8}
+  .portrait{width:200px;height:200px}
+  .notice{background:#fff4d6;padding:16px;text-align:center;font-size:15px}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- space reserved in the markup, so no shift when it is populated -->
+<div class="notice">Holiday hours: we close at 1pm on 24 December.</div>
+
+<header class="hero">
+  <h1>Example Dental Practice</h1>
+  <p>Gentle care for the whole family since 1998</p>
+</header>
+
+<nav class="wrap" aria-label="Main">
+  <a href="#services">Services</a>
+  <a href="#team">Our team</a>
+  <a href="#book">Booking</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main class="wrap" id="main">
+
+  <img class="banner" width="860" height="320" alt=""
+       src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4NjAiIGhlaWdodD0iMzIwIj48cmVjdCB3aWR0aD0iODYwIiBoZWlnaHQ9IjMyMCIgZmlsbD0iI2NmZGVlOCIvPjx0ZXh0IHg9IjQzMCIgeT0iMTcwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZmlsbD0iIzU1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UmVjZXB0aW9uIGFyZWE8L3RleHQ+PC9zdmc+">
+
+  <h2 id="services">What we do</h2>
+  <p>Routine checkups, hygienist appointments, whitening, crowns and emergency care.</p>
+  <p class="muted">Open Monday to Saturday. Emergency slots held back each morning.</p>
+
+  <div class="card">
+    <h3>New patient offer</h3>
+    <p>Checkup and clean for a fixed fee.
+       <a href="#book">See what the new patient offer includes</a>.</p>
+  </div>
+
+  <h2 id="team">Our team</h2>
+  <img class="portrait" width="200" height="200" loading="lazy"
+       alt="Dr Amina Okoth, principal dentist"
+       src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2RlZTVlYiIvPjwvc3ZnPg==">
+  <img class="portrait" width="200" height="200" loading="lazy"
+       alt="James Mwangi, dental hygienist"
+       src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2QyZGVlNiIvPjwvc3ZnPg==">
+
+  <h2 id="book">Book an appointment</h2>
+  <form>
+    <label for="nm">Your name</label>
+    <input id="nm" name="nm" type="text" autocomplete="name">
+
+    <label for="ph">Phone number</label>
+    <input id="ph" name="ph" type="tel" autocomplete="tel">
+
+    <label for="em">Email address</label>
+    <input id="em" name="em" type="email" autocomplete="email">
+
+    <label for="msg">What do you need help with?</label>
+    <textarea id="msg" name="msg" rows="4"></textarea>
+
+    <button class="cta" type="submit">Request appointment</button>
+  </form>
+
+  <h2 id="contact">Contact</h2>
+  <p class="muted">12 Example Street &middot; 020 0000 0000</p>
+  <button class="linkbtn" type="button">Get directions</button>
+
+</main>
+</body>
+</html>

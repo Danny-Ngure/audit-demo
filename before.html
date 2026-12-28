@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Example Dental Practice</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+  // Render-blocking synchronous work in <head> - fault PERF-01
+  var t0 = Date.now(); while (Date.now() - t0 < 380) { Math.sqrt(Math.random()); }
+</script>
+<style>
+  body{font-family:Georgia,serif;margin:0;color:#333;background:#fff}
+  .wrap{max-width:860px;margin:0 auto;padding:24px}
+  .hero{background:#2d6ca3;color:#fff;padding:48px 24px;text-align:center}
+  .hero p{color:#9fc4e0}                      /* A11Y-02: 2.3:1 on blue */
+  .muted{color:#9aa5b1}                        /* A11Y-02: 2.5:1 on white */
+  .cta{background:#f0a500;color:#fff;border:0;padding:13px 26px;font-size:16px;cursor:pointer}
+  .cta:focus{outline:none}                     /* A11Y-07: focus removed */
+  nav a{color:#7b8794;margin-right:18px;text-decoration:none}
+  .card{border:1px solid #e4e4e4;padding:18px;margin:14px 0}
+  .fake-btn{background:#2d6ca3;color:#fff;padding:12px 22px;display:inline-block;cursor:pointer}
+  input,textarea{width:100%;padding:9px;border:1px solid #ccc;margin-bottom:12px;font-size:15px}
+  .banner{min-height:0}                        /* PERF-02: no reserved space */
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Example Dental Practice</h1>
+  <p>Gentle care for the whole family since 1998</p>
+</div>
+
+<nav class="wrap">
+  <a href="#services">Services</a>
+  <a href="#team">Our team</a>
+  <a href="#book">Booking</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- PERF-02 / A11Y-01: no width/height, no alt -->
+  <img class="banner" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4NjAiIGhlaWdodD0iMzIwIj48cmVjdCB3aWR0aD0iODYwIiBoZWlnaHQ9IjMyMCIgZmlsbD0iI2NmZGVlOCIvPjx0ZXh0IHg9IjQzMCIgeT0iMTcwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZmlsbD0iIzU1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UmVjZXB0aW9uIGFyZWE8L3RleHQ+PC9zdmc+">
+
+  <h4 id="services">What we do</h4>           <!-- A11Y-04: h1 -> h4 -->
+  <p>Routine checkups, hygienist appointments, whitening, crowns and emergency care.</p>
+  <p class="muted">Open Monday to Saturday. Emergency slots held back each morning.</p>
+
+  <div class="card">
+    <h4>New patient offer</h4>
+    <p>Checkup and clean for a fixed fee. <a href="#book">Click here</a> to find out more.</p>
+    <!-- A11Y-05: non-descriptive link text -->
+  </div>
+
+  <h4 id="team">Our team</h4>
+  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2RlZTVlYiIvPjwvc3ZnPg==">
+  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2QyZGVlNiIvPjwvc3ZnPg==">
+
+  <h4 id="book">Book an appointment</h4>
+  <form>
+    <!-- A11Y-03: placeholders used instead of labels -->
+    <input type="text" placeholder="Your name">
+    <input type="tel" placeholder="Phone number">
+    <input type="email" placeholder="Email address">
+    <textarea rows="4" placeholder="What do you need help with?"></textarea>
+    <button class="cta">Request appointment</button>
+  </form>
+
+  <h4 id="contact">Contact</h4>
+  <p class="muted">12 Example Street &middot; 020 0000 0000</p>
+  <!-- A11Y-06: div acting as a control, not keyboard reachable -->
+  <div class="fake-btn" onclick="alert('Directions')">Get directions</div>
+
+</div>
+
+<script>
+  // PERF-03: content injected after load with no reserved space -> layout shift
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var d = document.createElement('div');
+      d.style.cssText = 'background:#fff4d6;padding:16px;text-align:center;font-size:15px';
+      d.textContent = 'Holiday hours: we close at 1pm on 24 December.';
+      document.body.insertBefore(d, document.body.firstChild);
+    }, 700);
+  });
+</script>
+</body>
+</html>
